@@ -77,6 +77,7 @@ export function WorkPage({ onNavigate }: WorkPageProps) {
                 <Reveal key={project.slug} variant="up" delay={idx * 75}>
                   <a
                     href={`/work/${project.slug}`}
+                    data-cursor="VIEW"
                     onClick={(e) => {
                       e.preventDefault();
                       onNavigate(`/work/${project.slug}`);

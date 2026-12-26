@@ -38,6 +38,7 @@ export function BlogPage({ onNavigate }: BlogPageProps) {
               <article>
                 <a
                   href={`/blog/${firstPost.slug}`}
+                  data-cursor="READ"
                   onClick={(e) => {
                     e.preventDefault();
                     onNavigate(`/blog/${firstPost.slug}`);
@@ -68,6 +69,7 @@ export function BlogPage({ onNavigate }: BlogPageProps) {
               <article>
                 <a
                   href={`/blog/${secondPost.slug}`}
+                  data-cursor="READ"
                   onClick={(e) => {
                     e.preventDefault();
                     onNavigate(`/blog/${secondPost.slug}`);
