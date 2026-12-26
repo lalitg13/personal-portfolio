@@ -125,6 +125,8 @@ function createBladeGeometry(length: number, width: number) {
  */
 export function DroneCadScene3D() {
   const containerRef = useRef<HTMLDivElement>(null);
+  const hudRef = useRef<HTMLDivElement>(null);
+  const hudTextRef = useRef<HTMLSpanElement>(null);
 
   useEffect(() => {
     const container = containerRef.current;
@@ -621,6 +623,32 @@ export function DroneCadScene3D() {
       const opacityScale = isMobile ? 0.48 : 1.0;
       container.style.opacity = (kf.opacity * opacityScale).toFixed(3);
 
+      // Update whisper-quiet direct-DOM CAD telemetry strip (zero React re-renders)
+      if (hudRef.current && hudTextRef.current) {
+        const phase =
+          kf.p < 0.1
+            ? 'HERO ORBIT'
+            : kf.p < 0.26
+              ? 'BIO PASS'
+              : kf.p < 0.45
+                ? 'CANOPY OPEN'
+                : kf.p < 0.63
+                  ? 'LIDAR ACTIVE'
+                  : kf.p < 0.79
+                    ? 'TOP VIEW'
+                    : kf.p < 0.9
+                      ? 'CRUISE'
+                      : 'OVER WATER';
+        const alt = (6.4 + Math.max(0, kf.y + 1.5) * 4.8).toFixed(1);
+        const hdg = (((Math.round(((kf.ry * 180) / Math.PI) % 360) + 360) % 360))
+          .toString()
+          .padStart(3, '0');
+        hudTextRef.current.textContent = `UAV · ALT ${alt}M · HDG ${hdg}° · ${phase}`;
+        const hudFade =
+          smoothProgress > 0.89 ? Math.max(0, (0.96 - smoothProgress) / 0.07) : 0.78;
+        hudRef.current.style.opacity = hudFade.toFixed(3);
+      }
+
       renderer.render(scene, camera);
       rafId = requestAnimationFrame(tick);
     };
@@ -641,10 +669,25 @@ export function DroneCadScene3D() {
   }, []);
 
   return (
-    <div
-      ref={containerRef}
-      className="pointer-events-none fixed inset-0 z-[5] overflow-hidden"
-      aria-hidden="true"
-    />
+    <>
+      <div
+        ref={containerRef}
+        className="pointer-events-none fixed inset-0 z-[5] overflow-hidden"
+        aria-hidden="true"
+      />
+      <div
+        ref={hudRef}
+        className="pointer-events-none fixed bottom-5 left-6 z-30 hidden items-center gap-2.5 mix-blend-difference lg:flex"
+        aria-hidden="true"
+      >
+        <span className="h-[1px] w-5 bg-[#F2F2F0]/55" />
+        <span
+          ref={hudTextRef}
+          className="font-sans text-[9px] uppercase tracking-[0.16em] text-[#F2F2F0]/80 tabular-nums"
+        >
+          UAV · ALT 14.0M · HDG 330° · HERO ORBIT
+        </span>
+      </div>
+    </>
   );
 }
