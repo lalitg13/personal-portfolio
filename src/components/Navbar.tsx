@@ -4,6 +4,7 @@ import { portfolio } from '../data/portfolio';
 interface NavbarProps {
   currentPath: string;
   onNavigate: (path: string) => void;
+  onOpenPalette: () => void;
 }
 
 const LINKS = [
@@ -13,7 +14,7 @@ const LINKS = [
   { label: 'CONTACT', path: '/contact' },
 ];
 
-export function Navbar({ currentPath, onNavigate }: NavbarProps) {
+export function Navbar({ currentPath, onNavigate, onOpenPalette }: NavbarProps) {
   const [menuOpen, setMenuOpen] = useState(false);
 
   const isLinkActive = (path: string) => {
@@ -63,6 +64,14 @@ export function Navbar({ currentPath, onNavigate }: NavbarProps) {
               </a>
             );
           })}
+          <button
+            type="button"
+            onClick={onOpenPalette}
+            className="ml-2 hidden border border-[#F2F2F0]/25 px-2.5 py-1 font-sans text-[10px] uppercase tracking-[0.12em] text-[#F2F2F0]/65 transition-colors hover:border-[#F2F2F0]/70 hover:text-[#F2F2F0] lg:inline-flex"
+            aria-label="Open quick jump command palette"
+          >
+            ⌘K
+          </button>
         </nav>
 
         <button

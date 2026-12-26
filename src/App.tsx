@@ -1,7 +1,10 @@
 import { lazy, Suspense, useCallback, useEffect, useState } from 'react';
+import { CommandPalette } from './components/CommandPalette';
 import { CtaBanner } from './components/CtaBanner';
+import { EditorialCursor } from './components/EditorialCursor';
 import { Footer } from './components/Footer';
 import { Navbar } from './components/Navbar';
+import { ScrollProgress } from './components/ScrollProgress';
 import { useSmoothScroll } from './hooks/useSmoothScroll';
 import { AboutPage } from './pages/AboutPage';
 import { BlogDetailPage } from './pages/BlogDetailPage';
@@ -29,6 +32,18 @@ export default function App() {
     normalizePath(window.location.pathname),
   );
   const [transitioning, setTransitioning] = useState(false);
+  const [paletteOpen, setPaletteOpen] = useState(false);
+
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        setPaletteOpen((prev) => !prev);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, []);
 
   useEffect(() => {
     const onPopState = () => {
@@ -103,7 +118,13 @@ export default function App() {
 
   return (
     <div className="min-h-screen bg-[#141414] text-[#F2F2F0]">
-      <Navbar currentPath={path} onNavigate={navigate} />
+      <ScrollProgress />
+      <EditorialCursor />
+      <Navbar
+        currentPath={path}
+        onNavigate={navigate}
+        onOpenPalette={() => setPaletteOpen(true)}
+      />
 
       {/* Flying 3D CAD drone choreographed strictly through open negative space (behind z-20 text) */}
       {path === '/about' && (
@@ -121,6 +142,12 @@ export default function App() {
       </main>
 
       <Footer onNavigate={navigate} />
+
+      <CommandPalette
+        open={paletteOpen}
+        onClose={() => setPaletteOpen(false)}
+        onNavigate={navigate}
+      />
     </div>
   );
 }

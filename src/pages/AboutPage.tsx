@@ -1,4 +1,5 @@
 import { lazy, Suspense, useState } from 'react';
+import { LocalClock } from '../components/LocalClock';
 import { ParallaxImage } from '../components/ParallaxImage';
 import { Reveal } from '../components/Reveal';
 import { Tilt3D } from '../components/Tilt3D';
@@ -47,9 +48,12 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
         />
         <div className="relative z-20 mx-auto flex w-full max-w-[1440px] flex-1 flex-col justify-between">
           {/* Tiny uppercase eyebrow pinned top-left */}
-          <Reveal variant="fade" immediate delay={40} className="pt-2">
+          <Reveal variant="fade" immediate delay={40} className="flex flex-wrap items-center justify-between gap-2 pt-2">
             <p className="font-sans text-[10px] uppercase tracking-[0.14em] text-[#9A9A98]">
               {profile.heroEyebrow}
+            </p>
+            <p className="font-sans text-[10px] uppercase tracking-[0.14em] text-[#9A9A98]">
+              <LocalClock />
             </p>
           </Reveal>
 
