@@ -27,7 +27,7 @@ export function CtaBanner({ onNavigate }: CtaBannerProps) {
         aria-hidden="true"
       />
 
-      <div className="relative z-10 mx-auto w-full max-w-[1440px] px-6 py-24 sm:px-10 md:px-14">
+      <div className="relative z-20 mx-auto w-full max-w-[1440px] px-6 py-24 sm:px-10 md:px-14">
         <div className="max-w-3xl">
           <Reveal variant="up">
             <h2 className="font-serif text-[clamp(2.8rem,6.5vw,5.75rem)] font-normal leading-[1.02] tracking-[-0.02em] text-[#F2F2F0]">

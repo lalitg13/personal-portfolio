@@ -1,7 +1,12 @@
-import { useState } from 'react';
+import { lazy, Suspense, useState } from 'react';
 import { ParallaxImage } from '../components/ParallaxImage';
 import { Reveal } from '../components/Reveal';
+import { Tilt3D } from '../components/Tilt3D';
 import { portfolio } from '../data/portfolio';
+
+const HeroScene3D = lazy(() =>
+  import('../components/HeroScene3D').then((m) => ({ default: m.HeroScene3D })),
+);
 
 interface AboutPageProps {
   onNavigate: (path: string) => void;
@@ -31,8 +36,16 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
   return (
     <div>
       {/* 1. HERO (#141414) */}
-      <section className="relative flex min-h-[calc(100svh-84px)] flex-col justify-between bg-[#141414] px-6 pt-6 pb-16 sm:px-10 md:px-14 md:pb-24">
-        <div className="mx-auto flex w-full max-w-[1440px] flex-1 flex-col justify-between">
+      <section className="relative flex min-h-[calc(100svh-84px)] flex-col justify-between overflow-hidden bg-[#141414] px-6 pt-6 pb-16 sm:px-10 md:px-14 md:pb-24">
+        <Suspense fallback={null}>
+          <HeroScene3D />
+        </Suspense>
+        {/* Subtle dark radial vignette behind display serif for razor-sharp legibility */}
+        <div
+          className="pointer-events-none absolute inset-0 z-[1] bg-[radial-gradient(ellipse_55%_45%_at_50%_48%,rgba(20,20,20,0.58),transparent_78%)]"
+          aria-hidden="true"
+        />
+        <div className="relative z-20 mx-auto flex w-full max-w-[1440px] flex-1 flex-col justify-between">
           {/* Tiny uppercase eyebrow pinned top-left */}
           <Reveal variant="fade" immediate delay={40} className="pt-2">
             <p className="font-sans text-[10px] uppercase tracking-[0.14em] text-[#9A9A98]">
@@ -95,18 +108,20 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
                 </p>
               </Reveal>
               <Reveal
-                variant="image"
+                variant="tilt3d"
                 immediate
                 delay={220}
-                className="h-32 w-32 shrink-0 bg-[#1A1A1A] sm:h-40 sm:w-40 md:h-44 md:w-44"
+                className="h-32 w-32 shrink-0 sm:h-40 sm:w-40 md:h-44 md:w-44"
               >
-                <ParallaxImage
-                  src={profile.portraitImage}
-                  alt={profile.portraitAlt}
-                  strength={18}
-                  scale={1.12}
-                  className="h-full w-full"
-                />
+                <Tilt3D maxTilt={7} className="h-full w-full bg-[#1A1A1A]">
+                  <ParallaxImage
+                    src={profile.portraitImage}
+                    alt={profile.portraitAlt}
+                    strength={18}
+                    scale={1.12}
+                    className="h-full w-full"
+                  />
+                </Tilt3D>
               </Reveal>
             </div>
           </div>
@@ -115,7 +130,7 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
 
       {/* 2. BIO BAND (#4A7065) */}
       <section className="w-full bg-[#4A7065] text-[#F2F2F0]">
-        <div className="mx-auto w-full max-w-[1440px] px-6 py-24 sm:px-10 md:px-14 md:py-36">
+        <div className="relative z-20 mx-auto w-full max-w-[1440px] px-6 py-24 sm:px-10 md:px-14 md:py-36">
           <Reveal variant="up">
             <h2 className="max-w-5xl font-serif text-[clamp(2.1rem,4.6vw,4.15rem)] font-normal leading-[1.12] tracking-[-0.02em] text-[#F2F2F0]">
               {bio.headline}
@@ -146,7 +161,7 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
 
       {/* 3. EXPERIENCES (#141414) */}
       <section className="w-full bg-[#141414] text-[#F2F2F0]">
-        <div className="mx-auto w-full max-w-[1440px] px-6 py-24 sm:px-10 md:px-14 md:py-36">
+        <div className="relative z-20 mx-auto w-full max-w-[1440px] px-6 py-24 sm:px-10 md:px-14 md:py-36">
           <Reveal variant="fade">
             <p className="font-sans text-[10px] uppercase tracking-[0.14em] text-[#9A9A98]">
               {experiencesEyebrow}
@@ -164,14 +179,16 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
 
           <div className="grid gap-12 lg:grid-cols-12 lg:items-start lg:gap-16">
             {/* Left square editorial image */}
-            <Reveal variant="image" className="lg:col-span-5">
-              <ParallaxImage
-                src={experiencesImage}
-                alt={experiencesImageAlt}
-                strength={26}
-                scale={1.08}
-                className="aspect-square w-full bg-[#1A1A1A]"
-              />
+            <Reveal variant="tilt3d" className="lg:col-span-5">
+              <Tilt3D maxTilt={5.5} className="aspect-square w-full bg-[#1A1A1A]">
+                <ParallaxImage
+                  src={experiencesImage}
+                  alt={experiencesImageAlt}
+                  strength={26}
+                  scale={1.08}
+                  className="h-full w-full"
+                />
+              </Tilt3D>
             </Reveal>
 
             {/* Right clean 4-row table with 1px horizontal rules */}
@@ -229,16 +246,18 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
 
       {/* 4. METRICS / STATS (#141414) */}
       <section className="w-full border-t border-[#F2F2F0]/15 bg-[#141414] text-[#F2F2F0]">
-        <div className="mx-auto w-full max-w-[1440px] px-6 py-24 sm:px-10 md:px-14 md:py-32">
+        <div className="relative z-20 mx-auto w-full max-w-[1440px] px-6 py-24 sm:px-10 md:px-14 md:py-32">
           <div className="grid gap-12 lg:grid-cols-12 lg:items-center lg:gap-16">
-            <Reveal variant="image" className="lg:col-span-5">
-              <ParallaxImage
-                src={metricsImage}
-                alt={metricsImageAlt}
-                strength={26}
-                scale={1.08}
-                className="aspect-square w-full bg-[#1A1A1A]"
-              />
+            <Reveal variant="tilt3d" className="lg:col-span-5">
+              <Tilt3D maxTilt={5.5} className="aspect-square w-full bg-[#1A1A1A]">
+                <ParallaxImage
+                  src={metricsImage}
+                  alt={metricsImageAlt}
+                  strength={26}
+                  scale={1.08}
+                  className="h-full w-full"
+                />
+              </Tilt3D>
             </Reveal>
 
             <div className="grid grid-cols-1 gap-x-12 gap-y-12 sm:grid-cols-2 lg:col-span-7 lg:pl-8">
@@ -270,7 +289,7 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
         id="credentials"
         className="w-full border-t border-[#F2F2F0]/15 bg-[#141414] text-[#F2F2F0]"
       >
-        <div className="mx-auto w-full max-w-[1440px] px-6 py-24 sm:px-10 md:px-14 md:py-36">
+        <div className="relative z-20 mx-auto w-full max-w-[1440px] px-6 py-24 sm:px-10 md:px-14 md:py-36">
           <Reveal variant="fade">
             <p className="text-center font-sans text-[10px] uppercase tracking-[0.16em] text-[#9A9A98]">
               {awardsEyebrow}
@@ -299,7 +318,7 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
         id="skills"
         className="w-full border-t border-[#F2F2F0]/15 bg-[#141414] text-[#F2F2F0]"
       >
-        <div className="mx-auto w-full max-w-[1440px] px-6 py-20 sm:px-10 md:px-14 md:py-28">
+        <div className="relative z-20 mx-auto w-full max-w-[1440px] px-6 py-20 sm:px-10 md:px-14 md:py-28">
           <div className="mb-12 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <Reveal variant="up">
               <p className="font-sans text-[10px] uppercase tracking-[0.16em] text-[#9A9A98]">

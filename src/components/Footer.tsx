@@ -10,7 +10,7 @@ export function Footer({ onNavigate }: FooterProps) {
   const repeatCount = 8;
 
   return (
-    <footer className="w-full overflow-hidden border-t border-[#F2F2F0]/40 bg-[#734935] text-[#F2F2F0]">
+    <footer className="relative z-20 w-full overflow-hidden border-t border-[#F2F2F0]/40 bg-[#734935] text-[#F2F2F0]">
       <div className="mx-auto w-full max-w-[1440px] px-6 pt-16 pb-14 sm:px-10 md:px-14 md:pt-20 md:pb-20">
         <div className="grid gap-12 md:grid-cols-12">
           {/* MENU aligned far left */}

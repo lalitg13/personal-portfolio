@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { lazy, Suspense, useCallback, useEffect, useState } from 'react';
 import { CtaBanner } from './components/CtaBanner';
 import { Footer } from './components/Footer';
 import { Navbar } from './components/Navbar';
@@ -9,6 +9,12 @@ import { BlogPage } from './pages/BlogPage';
 import { ContactPage } from './pages/ContactPage';
 import { ProjectDetailPage } from './pages/ProjectDetailPage';
 import { WorkPage } from './pages/WorkPage';
+
+const DroneCadScene3D = lazy(() =>
+  import('./components/DroneCadScene3D').then((m) => ({
+    default: m.DroneCadScene3D,
+  })),
+);
 
 function normalizePath(pathname: string): string {
   if (!pathname || pathname === '/') return '/about';
@@ -98,6 +104,13 @@ export default function App() {
   return (
     <div className="min-h-screen bg-[#141414] text-[#F2F2F0]">
       <Navbar currentPath={path} onNavigate={navigate} />
+
+      {/* Flying 3D CAD drone choreographed strictly through open negative space (behind z-20 text) */}
+      {path === '/about' && (
+        <Suspense fallback={null}>
+          <DroneCadScene3D />
+        </Suspense>
+      )}
 
       <main
         key={path}
