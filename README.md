@@ -7,6 +7,7 @@
 <p align="center">
   <sub>
     <strong>ASPIRING ELECTRICAL &amp; COMPUTER ENGINEER</strong> &nbsp;&middot;&nbsp;
+    <a href="https://personal-portfolio-six-tau-96.vercel.app"><strong>LIVE SITE</strong></a> &nbsp;&middot;&nbsp;
     <a href="https://github.com/lalitg13">GITHUB</a> &nbsp;&middot;&nbsp;
     <a href="https://www.linkedin.com/in/lalit-gudla/">LINKEDIN</a> &nbsp;&middot;&nbsp;
     <a href="mailto:gudlalalitchandra@gmail.com">EMAIL</a>
