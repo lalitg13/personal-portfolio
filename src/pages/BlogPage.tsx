@@ -1,4 +1,5 @@
 import { Reveal } from '../components/Reveal';
+import { Tilt3D } from '../components/Tilt3D';
 import { portfolio } from '../data/portfolio';
 
 interface BlogPageProps {
@@ -33,7 +34,7 @@ export function BlogPage({ onNavigate }: BlogPageProps) {
         <div className="grid gap-12 md:grid-cols-12 md:items-start md:gap-12">
           {/* Column 1: compact landscape card */}
           {firstPost && (
-            <Reveal variant="image" delay={60} className="md:col-span-5">
+            <Reveal variant="tilt3d" delay={60} className="md:col-span-5">
               <article>
                 <a
                   href={`/blog/${firstPost.slug}`}
@@ -43,13 +44,13 @@ export function BlogPage({ onNavigate }: BlogPageProps) {
                   }}
                   className="group block"
                 >
-                  <div className="aspect-[16/10] w-full overflow-hidden bg-[#1A1A1A]">
+                  <Tilt3D maxTilt={5.5} className="aspect-[16/10] w-full overflow-hidden bg-[#1A1A1A]">
                     <img
                       src={firstPost.coverImage}
                       alt={firstPost.coverAlt}
                       className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
                     />
-                  </div>
+                  </Tilt3D>
                   <h2 className="mt-5 font-serif text-2xl font-normal leading-[1.2] text-[#F2F2F0] transition-opacity group-hover:opacity-75 sm:text-3xl">
                     {firstPost.title}
                   </h2>
@@ -63,7 +64,7 @@ export function BlogPage({ onNavigate }: BlogPageProps) {
 
           {/* Column 2: noticeably larger, taller featured card */}
           {secondPost && (
-            <Reveal variant="image" delay={170} className="md:col-span-7">
+            <Reveal variant="tilt3d" delay={170} className="md:col-span-7">
               <article>
                 <a
                   href={`/blog/${secondPost.slug}`}
@@ -73,13 +74,13 @@ export function BlogPage({ onNavigate }: BlogPageProps) {
                   }}
                   className="group block"
                 >
-                  <div className="aspect-[4/3] w-full overflow-hidden bg-[#1A1A1A] md:aspect-[5/4]">
+                  <Tilt3D maxTilt={4.5} className="aspect-[4/3] w-full overflow-hidden bg-[#1A1A1A] md:aspect-[5/4]">
                     <img
                       src={secondPost.coverImage}
                       alt={secondPost.coverAlt}
                       className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
                     />
-                  </div>
+                  </Tilt3D>
                   <h2 className="mt-6 font-serif text-3xl font-normal leading-[1.15] text-[#F2F2F0] transition-opacity group-hover:opacity-75 sm:text-4xl">
                     {secondPost.title}
                   </h2>

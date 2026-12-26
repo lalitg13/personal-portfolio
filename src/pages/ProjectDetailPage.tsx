@@ -1,5 +1,6 @@
 import { ParallaxImage } from '../components/ParallaxImage';
 import { Reveal } from '../components/Reveal';
+import { Tilt3D } from '../components/Tilt3D';
 import { portfolio } from '../data/portfolio';
 import { extractYouTubeId, getYouTubeEmbedUrl } from '../utils/youtube';
 
@@ -52,14 +53,16 @@ export function ProjectDetailPage({ slug, onNavigate }: ProjectDetailPageProps) 
             aria-hidden="true"
           />
           <div className="relative z-10 mx-auto w-full max-w-[1200px] px-6 sm:px-10 md:px-14">
-            <Reveal variant="image" immediate delay={220}>
-              <ParallaxImage
-                src={project.image}
-                alt={project.imageAlt}
-                strength={28}
-                scale={1.08}
-                className="aspect-[16/9] w-full bg-[#1A1A1A]"
-              />
+            <Reveal variant="tilt3d" immediate delay={220}>
+              <Tilt3D maxTilt={4}>
+                <ParallaxImage
+                  src={project.image}
+                  alt={project.imageAlt}
+                  strength={28}
+                  scale={1.08}
+                  className="aspect-[16/9] w-full bg-[#1A1A1A]"
+                />
+              </Tilt3D>
             </Reveal>
           </div>
         </div>

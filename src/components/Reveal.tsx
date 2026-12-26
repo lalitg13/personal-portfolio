@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 
-export type RevealVariant = 'up' | 'fade' | 'image' | 'line';
+export type RevealVariant = 'up' | 'fade' | 'image' | 'line' | 'tilt3d';
 
 interface RevealProps {
   children?: ReactNode;

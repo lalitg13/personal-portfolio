@@ -1,6 +1,10 @@
-import { useState } from 'react';
+import { lazy, Suspense, useState } from 'react';
 import { Reveal } from '../components/Reveal';
 import { portfolio } from '../data/portfolio';
+
+const WorkScene3D = lazy(() =>
+  import('../components/WorkScene3D').then((m) => ({ default: m.WorkScene3D })),
+);
 
 interface WorkPageProps {
   onNavigate: (path: string) => void;
@@ -13,8 +17,15 @@ export function WorkPage({ onNavigate }: WorkPageProps) {
   return (
     <div>
       {/* 1. HERO (#141414) — Minimalist full-height dark canvas */}
-      <section className="relative flex min-h-[calc(100svh-84px)] flex-col justify-between bg-[#141414] px-6 pt-6 pb-20 sm:px-10 md:px-14">
-        <div className="mx-auto flex w-full max-w-[1440px] flex-1 flex-col justify-between">
+      <section className="relative flex min-h-[calc(100svh-84px)] flex-col justify-between overflow-hidden bg-[#141414] px-6 pt-6 pb-20 sm:px-10 md:px-14">
+        <Suspense fallback={null}>
+          <WorkScene3D />
+        </Suspense>
+        <div
+          className="pointer-events-none absolute inset-0 z-[1] bg-[radial-gradient(ellipse_50%_42%_at_50%_50%,rgba(20,20,20,0.62),transparent_78%)]"
+          aria-hidden="true"
+        />
+        <div className="relative z-10 mx-auto flex w-full max-w-[1440px] flex-1 flex-col justify-between">
           <Reveal variant="fade" immediate delay={40}>
             <p className="pt-2 font-sans text-[10px] uppercase tracking-[0.14em] text-[#9A9A98]">
               {work.eyebrow}
@@ -80,9 +91,10 @@ export function WorkPage({ onNavigate }: WorkPageProps) {
                       {project.title}
                     </span>
 
-                    {/* Inline rectangular preview thumbnail revealed on hover */}
+                    {/* Inline rectangular preview thumbnail revealed with 3D hinge flip on hover */}
                     <span
-                      className={`hidden overflow-hidden bg-[#141414] transition-all duration-300 ease-out sm:inline-block ${
+                      data-hovered={isHovered ? 'true' : 'false'}
+                      className={`work-thumb-3d hidden overflow-hidden bg-[#141414] sm:inline-block ${
                         isHovered
                           ? 'ml-6 h-[92px] w-[152px] opacity-100 md:h-[108px] md:w-[178px]'
                           : 'ml-0 h-[92px] w-0 opacity-0 md:h-[108px]'
