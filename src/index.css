@@ -1,0 +1,111 @@
+@import "tailwindcss";
+
+@theme {
+  --color-obsidian: #141414;
+  --color-slate-green: #4a7065;
+  --color-sage-mint: #dce7df;
+  --color-terracotta: #734935;
+  --color-ivory: #f2f2f0;
+  --color-charcoal: #1a1a1a;
+  --color-muted-ash: #9a9a98;
+
+  --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  html {
+    background-color: #141414;
+    color: #f2f2f0;
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    color-scheme: dark;
+  }
+
+  body {
+    background-color: #141414;
+    color: #f2f2f0;
+    overflow-x: hidden;
+  }
+
+  img,
+  button,
+  a,
+  input,
+  textarea {
+    border-radius: 0px;
+  }
+
+  :focus-visible {
+    outline: 1px solid #f2f2f0;
+    outline-offset: 3px;
+  }
+}
+
+/* Smooth blur + opacity route transition specified by the editorial design system */
+@keyframes pageBlurIn {
+  from {
+    opacity: 0;
+    filter: blur(5px);
+  }
+  to {
+    opacity: 1;
+    filter: none;
+  }
+}
+
+.page-transition-in {
+  animation: pageBlurIn 0.34s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.page-transition-out {
+  opacity: 0;
+  filter: blur(5px);
+  transition: opacity 0.14s ease-out, filter 0.14s ease-out;
+}
+
+/* Infinite edge-to-edge footer marquee */
+@keyframes marqueeScroll {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marqueeScroll 34s linear infinite;
+}
+
+.marquee-wrapper:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-transition-in {
+    animation: none;
+    opacity: 1;
+    filter: none;
+  }
+  .marquee-track {
+    animation: none;
+  }
+}
+
+/* Crisp custom editorial scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #141414;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(242, 242, 240, 0.22);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(242, 242, 240, 0.4);
+}

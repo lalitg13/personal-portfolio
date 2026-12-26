@@ -1,0 +1,102 @@
+import { useCallback, useEffect, useState } from 'react';
+import { CtaBanner } from './components/CtaBanner';
+import { Footer } from './components/Footer';
+import { Navbar } from './components/Navbar';
+import { AboutPage } from './pages/AboutPage';
+import { BlogDetailPage } from './pages/BlogDetailPage';
+import { BlogPage } from './pages/BlogPage';
+import { ContactPage } from './pages/ContactPage';
+import { ProjectDetailPage } from './pages/ProjectDetailPage';
+import { WorkPage } from './pages/WorkPage';
+
+function normalizePath(pathname: string): string {
+  if (!pathname || pathname === '/') return '/about';
+  return pathname.endsWith('/') && pathname.length > 1
+    ? pathname.slice(0, -1)
+    : pathname;
+}
+
+export default function App() {
+  const [path, setPath] = useState<string>(() =>
+    normalizePath(window.location.pathname),
+  );
+  const [transitioning, setTransitioning] = useState(false);
+
+  useEffect(() => {
+    const onPopState = () => {
+      setPath(normalizePath(window.location.pathname));
+    };
+    window.addEventListener('popstate', onPopState);
+    return () => window.removeEventListener('popstate', onPopState);
+  }, []);
+
+  const navigate = useCallback(
+    (nextPath: string, hash?: string) => {
+      const normalized = normalizePath(nextPath);
+      const targetUrl = hash ? `${normalized}#${hash}` : normalized;
+
+      if (normalized === path && hash) {
+        const el = document.getElementById(hash);
+        if (el) el.scrollIntoView({ behavior: 'smooth' });
+        return;
+      }
+
+      if (normalized === path) {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        return;
+      }
+
+      setTransitioning(true);
+      window.setTimeout(() => {
+        window.history.pushState({}, '', targetUrl);
+        setPath(normalized);
+        setTransitioning(false);
+        if (hash) {
+          requestAnimationFrame(() => {
+            const el = document.getElementById(hash);
+            if (el) el.scrollIntoView({ behavior: 'smooth' });
+            else window.scrollTo({ top: 0, behavior: 'instant' });
+          });
+        } else {
+          window.scrollTo({ top: 0, behavior: 'instant' });
+        }
+      }, 140);
+    },
+    [path],
+  );
+
+  let pageContent;
+  if (path === '/work') {
+    pageContent = <WorkPage onNavigate={navigate} />;
+  } else if (path.startsWith('/work/')) {
+    pageContent = (
+      <ProjectDetailPage slug={path.slice('/work/'.length)} onNavigate={navigate} />
+    );
+  } else if (path === '/blog') {
+    pageContent = <BlogPage onNavigate={navigate} />;
+  } else if (path.startsWith('/blog/')) {
+    pageContent = (
+      <BlogDetailPage slug={path.slice('/blog/'.length)} onNavigate={navigate} />
+    );
+  } else if (path === '/contact') {
+    pageContent = <ContactPage />;
+  } else {
+    pageContent = <AboutPage onNavigate={navigate} />;
+  }
+
+  return (
+    <div className="min-h-screen bg-[#141414] text-[#F2F2F0]">
+      <Navbar currentPath={path} onNavigate={navigate} />
+
+      <main
+        key={path}
+        className={transitioning ? 'page-transition-out' : 'page-transition-in'}
+      >
+        {pageContent}
+        <CtaBanner onNavigate={navigate} />
+      </main>
+
+      <Footer onNavigate={navigate} />
+    </div>
+  );
+}

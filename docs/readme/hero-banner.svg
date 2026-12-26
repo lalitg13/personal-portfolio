@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 460" width="1200" height="460" role="img" aria-label="Lalit Gudla — Electrical and Computer Engineering Portfolio">
+  <!-- Primary Dark Canvas -->
+  <rect width="1200" height="460" fill="#141414"/>
+
+  <!-- Subtle top & bottom framing hairlines -->
+  <line x1="0" y1="88" x2="1200" y2="88" stroke="#F2F2F0" stroke-opacity="0.12" stroke-width="1"/>
+  <line x1="64" y1="396" x2="1136" y2="396" stroke="#F2F2F0" stroke-opacity="0.22" stroke-width="1"/>
+
+  <!-- Stacked geometric wordmark (top-left) -->
+  <text x="64" y="42" fill="#F2F2F0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="700" letter-spacing="1.2">LALIT</text>
+  <text x="64" y="58" fill="#F2F2F0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="700" letter-spacing="1.2">GUDLA</text>
+
+  <!-- Minimal navigation row (top-right) -->
+  <text x="862" y="52" fill="#F2F2F0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="11" letter-spacing="1.6">ABOUT</text>
+  <line x1="862" y1="59" x2="907" y2="59" stroke="#F2F2F0" stroke-opacity="0.65" stroke-width="1"/>
+  <text x="936" y="52" fill="#F2F2F0" fill-opacity="0.62" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="11" letter-spacing="1.6">WORK</text>
+  <text x="1002" y="52" fill="#F2F2F0" fill-opacity="0.62" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="11" letter-spacing="1.6">BLOG</text>
+  <text x="1068" y="52" fill="#F2F2F0" fill-opacity="0.62" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="11" letter-spacing="1.6">CONTACT</text>
+
+  <!-- Top-left eyebrow -->
+  <text x="64" y="132" fill="#9A9A98" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="10.5" letter-spacing="2">FRISCO, TEXAS  ·  CLASS OF 2028  ·  ROCK HILL HIGH SCHOOL</text>
+
+  <!-- Giant centered two-line editorial serif headline -->
+  <text x="600" y="242" text-anchor="middle" fill="#F2F2F0" font-family="'Cormorant Garamond', Georgia, 'Times New Roman', serif" font-size="76" font-weight="400" letter-spacing="-1.2">Electrical &amp; Computer</text>
+  <text x="600" y="318" text-anchor="middle" fill="#F2F2F0" font-family="'Cormorant Garamond', Georgia, 'Times New Roman', serif" font-size="76" font-weight="400" letter-spacing="-1.2">Engineering</text>
+
+  <!-- Bottom metadata strip -->
+  <text x="64" y="428" fill="#9A9A98" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="10.5" letter-spacing="1.6">ROBOTICS  ·  HARDWARE DESIGN  ·  COMPUTER VISION  ·  SOFTWARE</text>
+  <text x="1136" y="429" text-anchor="end" fill="#F2F2F0" font-family="'Cormorant Garamond', Georgia, 'Times New Roman', serif" font-size="22" font-style="italic">Hi, I'm Lalit</text>
+</svg>

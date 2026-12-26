@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 180" width="1200" height="180" role="img" aria-label="Editorial four-band color system: Primary Dark #141414, Deep Slate Green #4A7065, Soft Sage Mint #DCE7DF, Terracotta Brown #734935">
+  <!-- Band 1: Primary Dark -->
+  <rect x="0" y="0" width="300" height="180" fill="#141414"/>
+  <line x1="28" y1="126" x2="272" y2="126" stroke="#F2F2F0" stroke-opacity="0.3" stroke-width="1"/>
+  <text x="28" y="40" fill="#9A9A98" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="10" letter-spacing="1.8">01  ·  PRIMARY DARK</text>
+  <text x="28" y="102" fill="#F2F2F0" font-family="'Cormorant Garamond', Georgia, 'Times New Roman', serif" font-size="34">#141414</text>
+  <text x="28" y="152" fill="#F2F2F0" fill-opacity="0.72" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="10.5" letter-spacing="1.2">HERO  ·  EXPERIENCE  ·  BLOG</text>
+
+  <!-- Band 2: Deep Slate Green -->
+  <rect x="300" y="0" width="300" height="180" fill="#4A7065"/>
+  <line x1="328" y1="126" x2="572" y2="126" stroke="#F2F2F0" stroke-opacity="0.35" stroke-width="1"/>
+  <text x="328" y="40" fill="#F2F2F0" fill-opacity="0.78" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="10" letter-spacing="1.8">02  ·  SLATE GREEN</text>
+  <text x="328" y="102" fill="#F2F2F0" font-family="'Cormorant Garamond', Georgia, 'Times New Roman', serif" font-size="34">#4A7065</text>
+  <text x="328" y="152" fill="#F2F2F0" fill-opacity="0.82" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="10.5" letter-spacing="1.2">BIO  ·  WORK INDEX  ·  CONTACT</text>
+
+  <!-- Band 3: Soft Sage Mint -->
+  <rect x="600" y="0" width="300" height="180" fill="#DCE7DF"/>
+  <line x1="628" y1="126" x2="872" y2="126" stroke="#1A1A1A" stroke-opacity="0.22" stroke-width="1"/>
+  <text x="628" y="40" fill="#1A1A1A" fill-opacity="0.62" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="10" letter-spacing="1.8">03  ·  SAGE MINT</text>
+  <text x="628" y="102" fill="#1A1A1A" font-family="'Cormorant Garamond', Georgia, 'Times New Roman', serif" font-size="34">#DCE7DF</text>
+  <text x="628" y="152" fill="#1A1A1A" fill-opacity="0.75" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="10.5" letter-spacing="1.2">DETAIL &amp; READING BANDS</text>
+
+  <!-- Band 4: Terracotta Brown -->
+  <rect x="900" y="0" width="300" height="180" fill="#734935"/>
+  <line x1="928" y1="126" x2="1172" y2="126" stroke="#F2F2F0" stroke-opacity="0.38" stroke-width="1"/>
+  <text x="928" y="40" fill="#F2F2F0" fill-opacity="0.78" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="10" letter-spacing="1.8">04  ·  TERRACOTTA</text>
+  <text x="928" y="102" fill="#F2F2F0" font-family="'Cormorant Garamond', Georgia, 'Times New Roman', serif" font-size="34">#734935</text>
+  <text x="928" y="152" fill="#F2F2F0" fill-opacity="0.82" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="10.5" letter-spacing="1.2">FOOTER  ·  MARQUEE</text>
+</svg>
