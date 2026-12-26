@@ -1,3 +1,5 @@
+import { ParallaxImage } from '../components/ParallaxImage';
+import { Reveal } from '../components/Reveal';
 import { portfolio } from '../data/portfolio';
 import { extractYouTubeId, getYouTubeEmbedUrl } from '../utils/youtube';
 
@@ -16,7 +18,7 @@ export function ProjectDetailPage({ slug, onNavigate }: ProjectDetailPageProps) 
       {/* Dark header transitioning into light sage mint reading band */}
       <section className="relative bg-[#141414] pt-16 text-[#F2F2F0] md:pt-24">
         <div className="mx-auto w-full max-w-[1440px] px-6 sm:px-10 md:px-14">
-          <div className="mb-10">
+          <Reveal variant="fade" immediate delay={40} className="mb-10">
             <a
               href="/work"
               onClick={(e) => {
@@ -27,15 +29,19 @@ export function ProjectDetailPage({ slug, onNavigate }: ProjectDetailPageProps) 
             >
               ← BACK TO WORK
             </a>
-          </div>
+          </Reveal>
 
           <div className="mx-auto max-w-4xl text-center">
-            <h1 className="font-serif text-[clamp(2.6rem,6vw,5.4rem)] font-normal leading-[1.02] tracking-[-0.025em] text-[#F2F2F0]">
-              {project.fullTitle}
-            </h1>
-            <p className="mt-5 font-serif text-xl italic text-[#F2F2F0]/80">
-              {project.recognition ?? project.category}
-            </p>
+            <Reveal variant="up" immediate delay={80}>
+              <h1 className="font-serif text-[clamp(2.6rem,6vw,5.4rem)] font-normal leading-[1.02] tracking-[-0.025em] text-[#F2F2F0]">
+                {project.fullTitle}
+              </h1>
+            </Reveal>
+            <Reveal variant="up" immediate delay={170}>
+              <p className="mt-5 font-serif text-xl italic text-[#F2F2F0]/80">
+                {project.recognition ?? project.category}
+              </p>
+            </Reveal>
           </div>
         </div>
 
@@ -46,13 +52,15 @@ export function ProjectDetailPage({ slug, onNavigate }: ProjectDetailPageProps) 
             aria-hidden="true"
           />
           <div className="relative z-10 mx-auto w-full max-w-[1200px] px-6 sm:px-10 md:px-14">
-            <div className="aspect-[16/9] w-full overflow-hidden bg-[#1A1A1A]">
-              <img
+            <Reveal variant="image" immediate delay={220}>
+              <ParallaxImage
                 src={project.image}
                 alt={project.imageAlt}
-                className="h-full w-full object-cover"
+                strength={28}
+                scale={1.08}
+                className="aspect-[16/9] w-full bg-[#1A1A1A]"
               />
-            </div>
+            </Reveal>
           </div>
         </div>
       </section>
@@ -63,21 +71,27 @@ export function ProjectDetailPage({ slug, onNavigate }: ProjectDetailPageProps) 
           <div className="grid gap-14 lg:grid-cols-12">
             {/* ~70% left editorial column */}
             <div className="space-y-8 lg:col-span-8">
-              <p className="font-sans text-lg leading-[1.75] text-[#1A1A1A]">
-                {project.summary}
-              </p>
+              <Reveal variant="up">
+                <p className="font-sans text-lg leading-[1.75] text-[#1A1A1A]">
+                  {project.summary}
+                </p>
+              </Reveal>
 
               <div className="border-t border-[#1A1A1A]/20 pt-8">
-                <h2 className="font-serif text-3xl font-normal text-[#1A1A1A]">
-                  Engineering Details
-                </h2>
+                <Reveal variant="up">
+                  <h2 className="font-serif text-3xl font-normal text-[#1A1A1A]">
+                    Engineering Details
+                  </h2>
+                </Reveal>
                 <ul className="mt-6 space-y-4">
                   {project.details.map((line, idx) => (
                     <li
                       key={idx}
                       className="border-b border-[#1A1A1A]/15 pb-4 font-sans text-[15px] leading-[1.75] text-[#1A1A1A]/85"
                     >
-                      {line}
+                      <Reveal variant="up" delay={idx * 65}>
+                        {line}
+                      </Reveal>
                     </li>
                   ))}
                 </ul>
@@ -102,7 +116,8 @@ export function ProjectDetailPage({ slug, onNavigate }: ProjectDetailPageProps) 
             </div>
 
             {/* ~25% right metadata sidebar */}
-            <aside className="space-y-8 border-t border-[#1A1A1A]/20 pt-8 lg:col-span-4 lg:border-t-0 lg:border-l lg:pl-10 lg:pt-0">
+            <aside className="border-t border-[#1A1A1A]/20 pt-8 lg:col-span-4 lg:border-t-0 lg:border-l lg:pl-10 lg:pt-0">
+              <Reveal variant="up" delay={120} className="space-y-8">
               <div>
                 <h3 className="font-sans text-[10px] uppercase tracking-[0.14em] text-[#1A1A1A]/60">
                   CATEGORY
@@ -147,6 +162,7 @@ export function ProjectDetailPage({ slug, onNavigate }: ProjectDetailPageProps) 
                   </a>
                 </div>
               )}
+              </Reveal>
             </aside>
           </div>
         </div>

@@ -1,3 +1,5 @@
+import { ParallaxImage } from '../components/ParallaxImage';
+import { Reveal } from '../components/Reveal';
 import { portfolio } from '../data/portfolio';
 import { extractYouTubeId, getYouTubeEmbedUrl } from '../utils/youtube';
 
@@ -15,7 +17,7 @@ export function BlogDetailPage({ slug, onNavigate }: BlogDetailPageProps) {
       {/* 1. DARK HEADER (#141414) */}
       <section className="relative bg-[#141414] pt-16 text-[#F2F2F0] md:pt-24">
         <div className="mx-auto w-full max-w-[1440px] px-6 sm:px-10 md:px-14">
-          <div className="mb-10">
+          <Reveal variant="fade" immediate delay={40} className="mb-10">
             <a
               href="/blog"
               onClick={(e) => {
@@ -26,15 +28,19 @@ export function BlogDetailPage({ slug, onNavigate }: BlogDetailPageProps) {
             >
               ← BACK TO BLOG
             </a>
-          </div>
+          </Reveal>
 
           <div className="mx-auto max-w-4xl text-center">
-            <h1 className="font-serif text-[clamp(2.5rem,5.8vw,5.25rem)] font-normal leading-[1.03] tracking-[-0.025em] text-[#F2F2F0]">
-              {post.title}
-            </h1>
-            <p className="mt-5 font-serif text-xl italic text-[#F2F2F0]/80">
-              {post.date}
-            </p>
+            <Reveal variant="up" immediate delay={80}>
+              <h1 className="font-serif text-[clamp(2.5rem,5.8vw,5.25rem)] font-normal leading-[1.03] tracking-[-0.025em] text-[#F2F2F0]">
+                {post.title}
+              </h1>
+            </Reveal>
+            <Reveal variant="up" immediate delay={170}>
+              <p className="mt-5 font-serif text-xl italic text-[#F2F2F0]/80">
+                {post.date}
+              </p>
+            </Reveal>
           </div>
         </div>
 
@@ -45,13 +51,15 @@ export function BlogDetailPage({ slug, onNavigate }: BlogDetailPageProps) {
             aria-hidden="true"
           />
           <div className="relative z-10 mx-auto w-full max-w-[1200px] px-6 sm:px-10 md:px-14">
-            <div className="aspect-[16/9] w-full overflow-hidden bg-[#1A1A1A]">
-              <img
+            <Reveal variant="image" immediate delay={220}>
+              <ParallaxImage
                 src={post.coverImage}
                 alt={post.coverAlt}
-                className="h-full w-full object-cover"
+                strength={28}
+                scale={1.08}
+                className="aspect-[16/9] w-full bg-[#1A1A1A]"
               />
-            </div>
+            </Reveal>
           </div>
         </div>
       </section>
@@ -62,20 +70,24 @@ export function BlogDetailPage({ slug, onNavigate }: BlogDetailPageProps) {
           <div className="grid gap-14 lg:grid-cols-12">
             {/* ~70% left editorial column */}
             <div className="space-y-8 lg:col-span-8">
-              <p className="font-sans text-lg leading-[1.8] text-[#1A1A1A]">
-                {post.intro}
-              </p>
+              <Reveal variant="up">
+                <p className="font-sans text-lg leading-[1.8] text-[#1A1A1A]">
+                  {post.intro}
+                </p>
+              </Reveal>
 
-              <div className="aspect-[16/10] w-full overflow-hidden bg-[#C7D3CB]">
-                <img
+              <Reveal variant="image">
+                <ParallaxImage
                   src={post.inlineImage}
                   alt={post.inlineAlt}
-                  className="h-full w-full object-cover"
+                  strength={22}
+                  scale={1.07}
+                  className="aspect-[16/10] w-full bg-[#C7D3CB]"
                 />
-              </div>
+              </Reveal>
 
               {post.sections.map((section) => (
-                <div key={section.heading} className="space-y-4 pt-2">
+                <Reveal key={section.heading} variant="up" className="space-y-4 pt-2">
                   <h2 className="font-serif text-3xl font-normal text-[#1A1A1A] sm:text-4xl">
                     {section.heading}
                   </h2>
@@ -87,7 +99,7 @@ export function BlogDetailPage({ slug, onNavigate }: BlogDetailPageProps) {
                       {paragraph}
                     </p>
                   ))}
-                </div>
+                </Reveal>
               ))}
 
               {youtubeId && (
@@ -107,18 +119,19 @@ export function BlogDetailPage({ slug, onNavigate }: BlogDetailPageProps) {
                 </div>
               )}
 
-              <div className="space-y-4 border-t border-[#1A1A1A]/20 pt-8">
+              <Reveal variant="up" className="space-y-4 border-t border-[#1A1A1A]/20 pt-8">
                 <h2 className="font-serif text-3xl font-normal text-[#1A1A1A]">
                   Conclusion
                 </h2>
                 <p className="font-sans text-[15px] leading-[1.85] text-[#1A1A1A]/85">
                   {post.conclusion}
                 </p>
-              </div>
+              </Reveal>
             </div>
 
             {/* ~25% right metadata sidebar */}
-            <aside className="space-y-8 border-t border-[#1A1A1A]/20 pt-8 lg:col-span-4 lg:border-t-0 lg:border-l lg:pl-10 lg:pt-0">
+            <aside className="border-t border-[#1A1A1A]/20 pt-8 lg:col-span-4 lg:border-t-0 lg:border-l lg:pl-10 lg:pt-0">
+              <Reveal variant="up" delay={120} className="space-y-8">
               <div>
                 <h3 className="font-sans text-[10px] uppercase tracking-[0.14em] text-[#1A1A1A]/60">
                   DATE
@@ -145,6 +158,7 @@ export function BlogDetailPage({ slug, onNavigate }: BlogDetailPageProps) {
                   {post.category}
                 </p>
               </div>
+              </Reveal>
             </aside>
           </div>
         </div>

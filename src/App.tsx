@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { CtaBanner } from './components/CtaBanner';
 import { Footer } from './components/Footer';
 import { Navbar } from './components/Navbar';
+import { useSmoothScroll } from './hooks/useSmoothScroll';
 import { AboutPage } from './pages/AboutPage';
 import { BlogDetailPage } from './pages/BlogDetailPage';
 import { BlogPage } from './pages/BlogPage';
@@ -17,6 +18,7 @@ function normalizePath(pathname: string): string {
 }
 
 export default function App() {
+  const lenisRef = useSmoothScroll();
   const [path, setPath] = useState<string>(() =>
     normalizePath(window.location.pathname),
   );
@@ -35,14 +37,25 @@ export default function App() {
       const normalized = normalizePath(nextPath);
       const targetUrl = hash ? `${normalized}#${hash}` : normalized;
 
+      const scrollToHash = (id: string) => {
+        const el = document.getElementById(id);
+        if (!el) {
+          if (lenisRef.current) lenisRef.current.scrollTo(0, { immediate: true });
+          else window.scrollTo({ top: 0, behavior: 'instant' });
+          return;
+        }
+        if (lenisRef.current) lenisRef.current.scrollTo(el, { duration: 1.2 });
+        else el.scrollIntoView({ behavior: 'smooth' });
+      };
+
       if (normalized === path && hash) {
-        const el = document.getElementById(hash);
-        if (el) el.scrollIntoView({ behavior: 'smooth' });
+        scrollToHash(hash);
         return;
       }
 
       if (normalized === path) {
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+        if (lenisRef.current) lenisRef.current.scrollTo(0, { duration: 1.0 });
+        else window.scrollTo({ top: 0, behavior: 'smooth' });
         return;
       }
 
@@ -52,17 +65,15 @@ export default function App() {
         setPath(normalized);
         setTransitioning(false);
         if (hash) {
-          requestAnimationFrame(() => {
-            const el = document.getElementById(hash);
-            if (el) el.scrollIntoView({ behavior: 'smooth' });
-            else window.scrollTo({ top: 0, behavior: 'instant' });
-          });
+          requestAnimationFrame(() => scrollToHash(hash));
+        } else if (lenisRef.current) {
+          lenisRef.current.scrollTo(0, { immediate: true });
         } else {
           window.scrollTo({ top: 0, behavior: 'instant' });
         }
       }, 140);
     },
-    [path],
+    [lenisRef, path],
   );
 
   let pageContent;
