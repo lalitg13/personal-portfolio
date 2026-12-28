@@ -151,32 +151,32 @@ export function CommandPalette({ open, onClose, onNavigate }: CommandPaletteProp
         onClick={onClose}
       />
 
-      <div className="relative z-10 w-full max-w-2xl border border-[#F2F2F0]/35 bg-[#141414] text-[#F2F2F0]">
-        <div className="flex items-center border-b border-[#F2F2F0]/20 px-6 py-4">
+      <div className="relative z-10 w-full max-w-2xl rounded-lg border border-white/15 bg-[#0F0F11] text-white">
+        <div className="flex items-center border-b border-white/12 px-6 py-4">
           <input
             ref={inputRef}
             type="text"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Jump to page, project, note, or action..."
-            className="w-full bg-transparent font-serif text-2xl text-[#F2F2F0] placeholder:text-[#9A9A98]/70 focus:outline-none"
+            className="w-full bg-transparent text-lg font-medium tracking-[-0.02em] text-white placeholder:text-[#A1A1AA]/70 focus:outline-none"
             aria-label="Search commands"
           />
           <button
             type="button"
             onClick={onClose}
-            className="ml-4 shrink-0 font-sans text-[10px] uppercase tracking-[0.14em] text-[#9A9A98] hover:text-[#F2F2F0]"
+            className="ml-4 shrink-0 font-mono text-[11px] uppercase tracking-[0.08em] text-[#A1A1AA] hover:text-white"
           >
             ESC
           </button>
         </div>
 
         <ul
-          className="max-h-[54vh] divide-y divide-[#F2F2F0]/12 overflow-y-auto"
+          className="max-h-[54vh] divide-y divide-white/10 overflow-y-auto"
           data-lenis-prevent
         >
           {filtered.length === 0 ? (
-            <li className="px-6 py-10 text-center font-serif text-xl italic text-[#9A9A98]">
+            <li className="px-6 py-10 text-center text-sm text-[#A1A1AA]">
               No matching destination
             </li>
           ) : (
@@ -188,17 +188,21 @@ export function CommandPalette({ open, onClose, onNavigate }: CommandPaletteProp
                     type="button"
                     onMouseEnter={() => setActiveIndex(idx)}
                     onClick={item.action}
-                    className={`flex w-full items-baseline justify-between gap-4 px-6 py-4 text-left transition-colors ${
-                      isSelected ? 'bg-[#4A7065] text-[#F2F2F0]' : 'text-[#F2F2F0]/85 hover:bg-[#1D1E1E]'
+                    className={`flex w-full items-baseline justify-between gap-4 px-6 py-3.5 text-left transition-colors ${
+                      isSelected
+                        ? 'bg-white text-[#0A0A0A]'
+                        : 'text-white/85 hover:bg-white/5'
                     }`}
                   >
                     <div className="min-w-0">
-                      <span className="mr-3 font-sans text-[9px] uppercase tracking-[0.14em] opacity-65">
+                      <span className="mr-3 font-mono text-[10px] uppercase tracking-[0.08em] opacity-60">
                         {item.group}
                       </span>
-                      <span className="font-serif text-xl">{item.label}</span>
+                      <span className="text-[15px] font-medium tracking-[-0.015em]">
+                        {item.label}
+                      </span>
                     </div>
-                    <span className="hidden shrink-0 font-sans text-[10px] uppercase tracking-[0.1em] opacity-70 sm:inline">
+                    <span className="hidden shrink-0 font-mono text-[10px] uppercase tracking-[0.08em] opacity-65 sm:inline">
                       {item.meta}
                     </span>
                   </button>
@@ -208,7 +212,7 @@ export function CommandPalette({ open, onClose, onNavigate }: CommandPaletteProp
           )}
         </ul>
 
-        <div className="flex items-center justify-between border-t border-[#F2F2F0]/15 px-6 py-2.5 font-sans text-[9px] uppercase tracking-[0.14em] text-[#9A9A98]">
+        <div className="flex items-center justify-between border-t border-white/12 px-6 py-2.5 font-mono text-[10px] uppercase tracking-[0.08em] text-[#A1A1AA]">
           <span>↑↓ Navigate · Enter Open</span>
           <span>Lalit Gudla</span>
         </div>

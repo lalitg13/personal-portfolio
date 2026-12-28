@@ -182,9 +182,9 @@ export const portfolio: EditorialPortfolioData = {
       fullTitle: 'Waterproof LiDAR Flood-Detection Drone',
       category: 'Hardware / Autonomous Robotics / Embedded Systems',
       recognition: 'Congressional App Challenge Submission',
-      image: '/images/editorial-drone.jpg',
+      image: '/images/drone-cad-blueprint.svg',
       imageAlt:
-        'Weather-sealed matte-black quadcopter hovering above calm dark rain-rippled water at dusk',
+        'Top-down CAD schematic of the waterproof LiDAR flood-detection quadcopter',
       summary:
         'Designed and built a waterproof UAV capable of surveying flood-prone areas. Integrates a Pixhawk flight controller with GPS navigation, an ESP32-CAM for visual telemetry, and a TF-Luna LiDAR sensor for real-time water-level and altitude measurements.',
       details: [
@@ -309,9 +309,9 @@ export const portfolio: EditorialPortfolioData = {
       date: 'Project Note · 2026',
       readingTime: '5 min read',
       category: 'Embedded Robotics',
-      coverImage: '/images/editorial-drone.jpg',
+      coverImage: '/images/drone-cad-blueprint.svg',
       coverAlt:
-        'Matte-black weather-sealed drone hovering over calm dark water at twilight',
+        'Top-down CAD schematic of the waterproof LiDAR flood-detection quadcopter',
       inlineImage: '/images/editorial-frc.jpg',
       inlineAlt: 'Precision braided robotics wiring harness detail',
       intro:
@@ -335,6 +335,260 @@ export const portfolio: EditorialPortfolioData = {
       conclusion:
         'Building a waterproof drone reinforces a core engineering lesson: environmental constraints should shape hardware layout, power isolation, and software modularity from the very first schematic.',
       youtubeUrl: '',
+    },
+  ],
+
+  photos: [
+    // Curated lead frames first so the 3D gallery opens strong
+    {
+      id: 'quiet-before-the-whistle',
+      title: 'Quiet Before the Whistle',
+      caption:
+        'Low-key monochrome profile of #7 framed cleanly between pure night darkness and the goalpost.',
+      category: 'Monochrome',
+      image: '/images/photo-01-profile-bw.jpg',
+      alt: 'Low-key black-and-white side profile of soccer player number 7 at night beside a goalpost',
+      exif: 'Canon EOS 90D · 50–100mm f/1.8 Art · 100mm · f/2.8 · 1/800s · ISO 4000',
+    },
+    {
+      id: 'under-the-2027-lights',
+      title: 'Under the 2027 Lights',
+      caption:
+        'High-contrast black-and-white dribble isolated against the glowing stadium scoreboard and night turf.',
+      category: 'Monochrome',
+      image: '/images/photo-02-scoreboard-bw.jpg',
+      alt: 'Monochrome night soccer photograph with player dribbling below a glowing scoreboard reading 2027',
+      exif: 'Canon EOS 90D · EF 70–200mm f/2.8L · 108mm · f/2.8 · 1/1600s · ISO 3200',
+    },
+    {
+      id: 'floodlight-halo',
+      title: 'Floodlight Halo',
+      caption:
+        'Backlit sideline portrait where harsh stadium tower glare sculpts a crisp silver rim light.',
+      category: 'Monochrome',
+      image: '/images/photo-03-floodlights-bw.jpg',
+      alt: 'Black-and-white backlit portrait silhouette of a player looking across the field under bright stadium floodlights',
+      exif: 'Canon EOS 90D · 50–100mm f/1.8 Art · 67mm · f/2.2 · 1/800s · ISO 5000',
+    },
+    {
+      id: 'night-match-duel',
+      title: 'Night Match Duel',
+      caption:
+        'Fast one-on-one challenge under stadium lights with crisp turf separation and scoreboard bokeh.',
+      category: 'Action',
+      image: '/images/photo-04-match-action.jpg',
+      alt: 'Two soccer players battling for the ball at night under stadium lights with scoreboard glowing behind them',
+      exif: 'Canon EOS 90D · 50–100mm f/1.8 Art · 100mm · f/2.8 · 1/800s · ISO 4000',
+    },
+    {
+      id: 'mid-stride',
+      title: 'Mid-Stride',
+      caption:
+        'Ground-level detail of an iridescent cleat planting hard on turf while the trailing step dissolves in motion blur.',
+      category: 'Detail',
+      image: '/images/photo-05-cleat-detail.jpg',
+      alt: 'Low-angle close-up of an iridescent blue and chrome soccer cleat planting on green turf with slight motion blur',
+      exif: 'Canon EOS 90D · 50–100mm f/1.8 Art · 50mm · f/2.2 · 1/800s · ISO 6400',
+    },
+    {
+      id: 'concrete-study',
+      title: 'Concrete Study',
+      caption:
+        'Front-quarter garage frame highlighting sculpted carbon aero and matte-olive paint under bay lighting.',
+      category: 'Detail',
+      image: '/images/photo-06-supercar.jpg',
+      alt: 'Front-quarter close-up of a matte-olive supercar parked inside a concrete parking garage',
+      exif: 'Canon EOS Rebel T6i · EF-S 18–135mm · 22mm · f/3.5 · 1/30s · ISO 1600',
+    },
+    {
+      id: 'rest-in-green',
+      title: 'Rest in Green',
+      caption:
+        'Telephoto study of a monarch butterfly settled across sunlit foliage with smooth shallow focus.',
+      category: 'Detail',
+      image: '/images/photo-07-butterfly.jpg',
+      alt: 'Monarch butterfly resting on sunlit green leaves captured at shallow depth of field',
+      exif: 'Canon EOS Rebel T6i · EF-S 18–135mm · 135mm · f/5.6 · 1/320s · ISO 100',
+    },
+    {
+      id: 'into-the-shadow',
+      title: 'Into the Shadow',
+      caption:
+        'Minimal dark-field back portrait letting the blue jersey number #2 emerge softly out of night blackness.',
+      category: 'Portrait',
+      image: '/images/photo-08-jersey-2-dark.jpg',
+      alt: 'Dark low-key back portrait of soccer player wearing jersey number 2 in blue lettering',
+      exif: 'Canon EOS 90D · EF 70–200mm f/2.8L · 200mm · f/2.8 · 1/1600s · ISO 3200',
+    },
+    {
+      id: 'midfield-composure',
+      title: 'Midfield Composure',
+      caption:
+        'Monochrome match frame capturing a tight ball touch just before a defender closes in.',
+      category: 'Monochrome',
+      image: '/images/photo-09-midfield-bw.jpg',
+      alt: 'Black-and-white photograph of a soccer player driving forward with the ball at night',
+      exif: 'Canon EOS 90D · EF 70–200mm f/2.8L · 108mm · f/2.8 · 1/1600s · ISO 3200',
+    },
+    {
+      id: 'breakaway-grain',
+      title: 'Breakaway Grain',
+      caption:
+        'High-ISO monochrome sprint downfield lit sharply from behind against dark stadium stands.',
+      category: 'Monochrome',
+      image: '/images/photo-10-sprint-bw.jpg',
+      alt: 'Black-and-white rear action shot of player number 2 sprinting on turf under stadium lights',
+      exif: 'Canon EOS 90D · 50–100mm f/1.8 Art · 93mm · f/2.8 · 1/800s · ISO 4000',
+    },
+    {
+      id: 'blue-hour-focus',
+      title: 'Blue Hour Focus',
+      caption:
+        'Tight sideline portrait framed between out-of-focus foreground shoulders under a twilight sky.',
+      category: 'Portrait',
+      image: '/images/photo-11-rhfc-portrait.jpg',
+      alt: 'Close-up twilight portrait of a soccer player wearing a black jacket with RHFC crest',
+      exif: 'Canon EOS 90D · 50–100mm f/1.8 Art · 87mm · f/2.2 · 1/800s · ISO 5000',
+    },
+    {
+      id: 'number-two-lights',
+      title: 'Looking Back',
+      caption:
+        'Pause along the touchline with stadium towers casting crisp edge light across #2.',
+      category: 'Portrait',
+      image: '/images/photo-12-number-2-lights.jpg',
+      alt: 'Soccer player number 2 standing on green turf looking left beneath night stadium lights',
+      exif: 'Canon EOS 90D · EF 70–200mm f/2.8L · 200mm · f/2.8 · 1/1600s · ISO 3200',
+    },
+    {
+      id: 'dusk-drive',
+      title: 'Dusk Drive',
+      caption:
+        'Controlling possession across midfield underneath textured pink-and-violet evening clouds.',
+      category: 'Action',
+      image: '/images/photo-13-twilight-dribble.jpg',
+      alt: 'Soccer player dribbling the ball against a dramatic purple and blue twilight sky',
+      exif: 'Canon EOS 90D · 50–100mm f/1.8 Art · 100mm · f/2.2 · 1/800s · ISO 6400',
+    },
+    {
+      id: 'sunset-stride',
+      title: 'Sunset Stride',
+      caption:
+        'Wide twilight stride framed against glowing stadium bleachers and fading clouds.',
+      category: 'Action',
+      image: '/images/photo-14-sunset-stride.jpg',
+      alt: 'Player number 4 striding on turf with a colorful sunset sky behind the bleachers',
+      exif: 'Canon EOS 90D · 50–100mm f/1.8 Art · 100mm · f/2.2 · 1/800s · ISO 4000',
+    },
+    {
+      id: 'touchline-control',
+      title: 'Touchline Control',
+      caption:
+        'Clean first-touch freeze along the painted sideline under soft floodlight blur.',
+      category: 'Action',
+      image: '/images/photo-15-touchline-touch.jpg',
+      alt: 'Soccer player controlling the ball at the yellow touchline with glowing background lights',
+      exif: 'Canon EOS 90D · EF 70–200mm f/2.8L · 200mm · f/2.8 · 1/1600s · ISO 3200',
+    },
+    {
+      id: 'open-field',
+      title: 'Open Field',
+      caption:
+        'Side-profile run across the crisp white yard markings with deep night stands behind.',
+      category: 'Action',
+      image: '/images/photo-16-field-stride.jpg',
+      alt: 'Side-profile shot of a soccer player running across field markings at night',
+      exif: 'Canon EOS 90D · 50–100mm f/1.8 Art · 100mm · f/2.8 · 1/800s · ISO 4000',
+    },
+    {
+      id: 'goalpost-frame',
+      title: 'Before the Set Piece',
+      caption:
+        'Still figure framed beneath the bright yellow upright and white crossbars against the dark sky.',
+      category: 'Portrait',
+      image: '/images/photo-17-goalpost-focus.jpg',
+      alt: 'Player number 2 standing on turf looking toward the goal beneath a glowing yellow upright at night',
+      exif: 'Canon EOS 90D · 50–100mm f/1.8 Art · 87mm · f/2.8 · 1/800s · ISO 4000',
+    },
+    {
+      id: 'sideline-pace',
+      title: 'Sideline Pace',
+      caption:
+        'Mid-stride separation along the midfield arc under crisp evening lighting.',
+      category: 'Action',
+      image: '/images/photo-18-sideline-sprint.jpg',
+      alt: 'Two players crossing paths mid-stride on green turf at night',
+      exif: 'Canon EOS 90D · EF 70–200mm f/2.8L · 90mm · f/2.8 · 1/640s · ISO 4000',
+    },
+    {
+      id: 'pre-kickoff-laces',
+      title: 'Pre-Kickoff Routine',
+      caption:
+        'Quiet kneeling moment lacing boots as the sky settles into deep blue dusk.',
+      category: 'Portrait',
+      image: '/images/photo-19-tying-cleats.jpg',
+      alt: 'Soccer player kneeling on turf tying cleats beneath a blue twilight sky',
+      exif: 'Canon EOS 90D · 50–100mm f/1.8 Art · 72mm · f/2.2 · 1/800s · ISO 6400',
+    },
+    {
+      id: 'waiting-for-whistle',
+      title: 'Waiting for Kickoff',
+      caption:
+        'Rock Hill warmup portrait balanced against the glowing red scoreboard digits behind.',
+      category: 'Portrait',
+      image: '/images/photo-20-rock-hill-stand.jpg',
+      alt: 'Rock Hill player standing on the pitch with blurred glowing scoreboard reading 239 behind',
+      exif: 'Canon EOS 90D · 50–100mm f/1.8 Art · 81mm · f/2.2 · 1/800s · ISO 6400',
+    },
+    {
+      id: 'eye-on-the-ball',
+      title: 'Eye on the Ball',
+      caption:
+        'Layered night formation framing #8, waiting opponents, and the match ball along the right edge.',
+      category: 'Action',
+      image: '/images/photo-21-number-8-ball.jpg',
+      alt: 'Player number 8 watching opponents and the soccer ball across the field under night lights',
+      exif: 'Canon EOS 90D · EF 70–200mm f/2.8L · 200mm · f/2.8 · 1/800s · ISO 6400',
+    },
+    {
+      id: 'blue-hour-duo',
+      title: 'Two Sides of the Pitch',
+      caption:
+        'Opposing jerseys standing side by side beneath a deep cobalt night sky.',
+      category: 'Portrait',
+      image: '/images/photo-22-blue-hour-duo.jpg',
+      alt: 'Rock Hill player number 3 and opposing player number 9 standing side by side beneath a deep blue sky',
+      exif: 'Canon EOS 90D · EF 70–200mm f/2.8L · 70mm · f/2.8 · 1/800s · ISO 6400',
+    },
+    {
+      id: 'tracking-high',
+      title: 'Tracking the Ball',
+      caption:
+        'Mid-air gaze following a high ball down the field as stadium lights dot the background.',
+      category: 'Action',
+      image: '/images/photo-23-night-run.jpg',
+      alt: 'Soccer player running across turf looking up into the night sky to track a high ball',
+      exif: 'Canon EOS 90D · EF 70–200mm f/2.8L · 200mm · f/2.8 · 1/800s · ISO 4000',
+    },
+    {
+      id: 'number-nine-horizon',
+      title: 'Number Nine',
+      caption:
+        'Over-the-shoulder glance across the pitch under crisp overhead lights and night sky.',
+      category: 'Portrait',
+      image: '/images/photo-24-number-9-look.jpg',
+      alt: 'Player number 9 glancing left across the illuminated green field at night',
+      exif: 'Canon EOS 90D · 50–100mm f/1.8 Art · 100mm · f/2.8 · 1/800s · ISO 4000',
+    },
+    {
+      id: 'after-rain-macro',
+      title: 'Small Bloom',
+      caption:
+        'Shallow-depth garden frame isolating a pale blossom tucked deep inside tangled green stems.',
+      category: 'Detail',
+      image: '/images/photo-25-garden-macro.jpg',
+      alt: 'Small pale flower nestled deep within dense vibrant green garden foliage',
+      exif: 'Canon EOS Rebel T6i · EF-S 18–135mm · 135mm · f/6.3 · 1/250s · ISO 100',
     },
   ],
 

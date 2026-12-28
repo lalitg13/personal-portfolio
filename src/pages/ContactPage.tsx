@@ -1,12 +1,18 @@
-import { useState } from 'react';
+import { lazy, Suspense, useState } from 'react';
 import { Reveal } from '../components/Reveal';
 import { portfolio } from '../data/portfolio';
+import { soundEngine } from '../utils/sound';
+
+const VortexField3D = lazy(() =>
+  import('../components/VortexField3D').then((m) => ({ default: m.VortexField3D })),
+);
 
 export function ContactPage() {
   const { profile } = portfolio;
   const [copied, setCopied] = useState(false);
 
   const handleCopy = async () => {
+    soundEngine.playTick();
     try {
       await navigator.clipboard.writeText(profile.email);
       setCopied(true);
@@ -17,91 +23,103 @@ export function ContactPage() {
   };
 
   return (
-    <div>
-      {/* Dark Hero (#141414) */}
-      <section className="bg-[#141414] px-6 pt-20 pb-20 text-center sm:px-10 md:px-14 md:pt-28 md:pb-24">
-        <div className="mx-auto max-w-4xl">
-          <Reveal variant="fade" immediate delay={40}>
-            <p className="font-sans text-[10px] uppercase tracking-[0.16em] text-[#9A9A98]">
-              {profile.location}
+    <div className="bg-[#050505] text-white">
+      {/* Dark Hero + Ambient Vortex */}
+      <section
+        data-theme="dark"
+        className="relative flex min-h-[68vh] flex-col items-center justify-center overflow-hidden bg-[#050505] px-6 pt-28 pb-20 text-center"
+      >
+        <Suspense fallback={null}>
+          <VortexField3D mode="ambient" />
+        </Suspense>
+        <div
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_55%_50%_at_50%_50%,rgba(5,5,5,0.55),transparent_80%)]"
+          aria-hidden="true"
+        />
+
+        <div className="relative z-10 mx-auto max-w-4xl">
+          <Reveal variant="fade" immediate>
+            <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-[#A1A1AA]">
+              [x] {profile.location}
             </p>
           </Reveal>
-          <Reveal variant="up" immediate delay={90}>
-            <h1 className="mt-6 font-serif text-[clamp(3.8rem,10vw,8.5rem)] font-normal leading-[0.94] tracking-[-0.03em] text-[#F2F2F0]">
+          <Reveal variant="up" immediate delay={80}>
+            <h1 className="mt-5 text-[clamp(3.25rem,8vw,7.5rem)] font-medium leading-[0.95] tracking-[-0.04em] text-white">
               Contact
             </h1>
           </Reveal>
-          <Reveal variant="up" immediate delay={180}>
-            <p className="mt-6 font-serif text-xl italic text-[#F2F2F0]/80 sm:text-2xl">
-              {profile.tagline}
-            </p>
+          <Reveal variant="up" immediate delay={160}>
+            <p className="mt-6 text-base text-[#A1A1AA] sm:text-lg">{profile.tagline}</p>
           </Reveal>
         </div>
       </section>
 
-      {/* Slate Green Directory (#4A7065) */}
-      <section className="w-full bg-[#4A7065] text-[#F2F2F0]">
-        <div className="mx-auto w-full max-w-[1440px] px-6 py-20 sm:px-10 md:px-14 md:py-28">
-          <div className="divide-y divide-[#F2F2F0]/35 border-y border-[#F2F2F0]/35">
-            <Reveal variant="up" className="grid gap-3 py-8 sm:grid-cols-12 sm:items-baseline">
-              <span className="font-sans text-[11px] uppercase tracking-[0.12em] text-[#F2F2F0]/75 sm:col-span-3">
-                EMAIL
+      {/* Light Theme Ruled Directory (#FFFFFF) */}
+      <section
+        data-theme="light"
+        className="w-full border-b border-black/10 bg-[#FFFFFF] text-[#0A0A0A]"
+      >
+        <div className="mx-auto w-full max-w-[1440px] px-6 py-24 sm:px-10 md:px-14 md:py-28">
+          <div className="divide-y divide-black/10 border-y border-black/10">
+            <Reveal variant="up" className="grid gap-3 py-9 sm:grid-cols-12 sm:items-baseline">
+              <span className="font-mono text-[11px] uppercase tracking-[0.08em] text-[#52525B] sm:col-span-3">
+                (01) Email
               </span>
               <div className="flex flex-wrap items-baseline justify-between gap-4 sm:col-span-9">
                 <a
                   href={`mailto:${profile.email}`}
-                  className="font-serif text-[clamp(1.4rem,3vw,2.6rem)] font-normal text-[#F2F2F0] transition-opacity hover:opacity-70"
+                  className="link-underline text-[clamp(1.3rem,3vw,2.35rem)] font-medium tracking-[-0.03em] text-[#0A0A0A]"
                 >
                   {profile.email}
                 </a>
                 <button
                   type="button"
                   onClick={handleCopy}
-                  className="border-b border-[#F2F2F0]/60 pb-0.5 font-sans text-[10px] uppercase tracking-[0.14em] text-[#F2F2F0] transition-opacity hover:opacity-70"
+                  className="rounded-full border border-black/15 px-4 py-1.5 font-mono text-[11px] uppercase tracking-[0.08em] text-[#0A0A0A] transition-colors hover:bg-[#0A0A0A] hover:text-white"
                 >
-                  {copied ? 'COPIED' : 'COPY ADDRESS'}
+                  {copied ? 'Copied' : 'Copy Address'}
                 </button>
               </div>
             </Reveal>
 
-            <Reveal variant="up" delay={75} className="grid gap-3 py-8 sm:grid-cols-12 sm:items-baseline">
-              <span className="font-sans text-[11px] uppercase tracking-[0.12em] text-[#F2F2F0]/75 sm:col-span-3">
-                GITHUB
+            <Reveal variant="up" delay={70} className="grid gap-3 py-9 sm:grid-cols-12 sm:items-baseline">
+              <span className="font-mono text-[11px] uppercase tracking-[0.08em] text-[#52525B] sm:col-span-3">
+                (02) GitHub
               </span>
               <div className="sm:col-span-9">
                 <a
                   href={profile.githubUrl}
                   target="_blank"
                   rel="noreferrer"
-                  className="font-serif text-[clamp(1.4rem,3vw,2.6rem)] font-normal text-[#F2F2F0] transition-opacity hover:opacity-70"
+                  className="link-underline text-[clamp(1.3rem,3vw,2.35rem)] font-medium tracking-[-0.03em] text-[#0A0A0A]"
                 >
-                  {profile.githubLabel}
+                  {profile.githubLabel} ↗
                 </a>
               </div>
             </Reveal>
 
-            <Reveal variant="up" delay={140} className="grid gap-3 py-8 sm:grid-cols-12 sm:items-baseline">
-              <span className="font-sans text-[11px] uppercase tracking-[0.12em] text-[#F2F2F0]/75 sm:col-span-3">
-                LINKEDIN
+            <Reveal variant="up" delay={140} className="grid gap-3 py-9 sm:grid-cols-12 sm:items-baseline">
+              <span className="font-mono text-[11px] uppercase tracking-[0.08em] text-[#52525B] sm:col-span-3">
+                (03) LinkedIn
               </span>
               <div className="sm:col-span-9">
                 <a
                   href={profile.linkedinUrl}
                   target="_blank"
                   rel="noreferrer"
-                  className="font-serif text-[clamp(1.4rem,3vw,2.6rem)] font-normal text-[#F2F2F0] transition-opacity hover:opacity-70"
+                  className="link-underline text-[clamp(1.3rem,3vw,2.35rem)] font-medium tracking-[-0.03em] text-[#0A0A0A]"
                 >
-                  {profile.linkedinLabel}
+                  {profile.linkedinLabel} ↗
                 </a>
               </div>
             </Reveal>
 
-            <Reveal variant="up" delay={205} className="grid gap-3 py-8 sm:grid-cols-12 sm:items-baseline">
-              <span className="font-sans text-[11px] uppercase tracking-[0.12em] text-[#F2F2F0]/75 sm:col-span-3">
-                EDUCATION
+            <Reveal variant="up" delay={210} className="grid gap-3 py-9 sm:grid-cols-12 sm:items-baseline">
+              <span className="font-mono text-[11px] uppercase tracking-[0.08em] text-[#52525B] sm:col-span-3">
+                (04) Education
               </span>
               <div className="sm:col-span-9">
-                <p className="font-serif text-[clamp(1.4rem,2.6vw,2.2rem)] font-normal text-[#F2F2F0]">
+                <p className="text-[clamp(1.25rem,2.4vw,2rem)] font-medium tracking-[-0.025em] text-[#0A0A0A]">
                   {profile.education}
                 </p>
               </div>

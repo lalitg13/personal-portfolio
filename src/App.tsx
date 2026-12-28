@@ -1,23 +1,20 @@
 import { lazy, Suspense, useCallback, useEffect, useState } from 'react';
 import { CommandPalette } from './components/CommandPalette';
-import { CtaBanner } from './components/CtaBanner';
 import { EditorialCursor } from './components/EditorialCursor';
 import { Footer } from './components/Footer';
 import { Navbar } from './components/Navbar';
 import { ScrollProgress } from './components/ScrollProgress';
 import { useSmoothScroll } from './hooks/useSmoothScroll';
+
+const ScrollDrone3D = lazy(() =>
+  import('./components/ScrollDrone3D').then((m) => ({ default: m.ScrollDrone3D })),
+);
 import { AboutPage } from './pages/AboutPage';
 import { BlogDetailPage } from './pages/BlogDetailPage';
 import { BlogPage } from './pages/BlogPage';
 import { ContactPage } from './pages/ContactPage';
 import { ProjectDetailPage } from './pages/ProjectDetailPage';
 import { WorkPage } from './pages/WorkPage';
-
-const DroneCadScene3D = lazy(() =>
-  import('./components/DroneCadScene3D').then((m) => ({
-    default: m.DroneCadScene3D,
-  })),
-);
 
 function normalizePath(pathname: string): string {
   if (!pathname || pathname === '/') return '/about';
@@ -35,6 +32,14 @@ export default function App() {
   const [paletteOpen, setPaletteOpen] = useState(false);
 
   useEffect(() => {
+    const onPopState = () => {
+      setPath(normalizePath(window.location.pathname));
+    };
+    window.addEventListener('popstate', onPopState);
+    return () => window.removeEventListener('popstate', onPopState);
+  }, []);
+
+  useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
         e.preventDefault();
@@ -43,14 +48,6 @@ export default function App() {
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, []);
-
-  useEffect(() => {
-    const onPopState = () => {
-      setPath(normalizePath(window.location.pathname));
-    };
-    window.addEventListener('popstate', onPopState);
-    return () => window.removeEventListener('popstate', onPopState);
   }, []);
 
   const navigate = useCallback(
@@ -65,7 +62,7 @@ export default function App() {
           else window.scrollTo({ top: 0, behavior: 'instant' });
           return;
         }
-        if (lenisRef.current) lenisRef.current.scrollTo(el, { duration: 1.2 });
+        if (lenisRef.current) lenisRef.current.scrollTo(el, { duration: 1.15 });
         else el.scrollIntoView({ behavior: 'smooth' });
       };
 
@@ -92,7 +89,7 @@ export default function App() {
         } else {
           window.scrollTo({ top: 0, behavior: 'instant' });
         }
-      }, 140);
+      }, 150);
     },
     [lenisRef, path],
   );
@@ -117,28 +114,23 @@ export default function App() {
   }
 
   return (
-    <div className="min-h-screen bg-[#141414] text-[#F2F2F0]">
+    <div className="min-h-screen bg-[#050505] text-white">
       <ScrollProgress />
       <EditorialCursor />
+      <Suspense fallback={null}>
+        <ScrollDrone3D currentPath={path} />
+      </Suspense>
       <Navbar
         currentPath={path}
         onNavigate={navigate}
         onOpenPalette={() => setPaletteOpen(true)}
       />
 
-      {/* Flying 3D CAD drone choreographed strictly through open negative space (behind z-20 text) */}
-      {path === '/about' && (
-        <Suspense fallback={null}>
-          <DroneCadScene3D />
-        </Suspense>
-      )}
-
       <main
         key={path}
         className={transitioning ? 'page-transition-out' : 'page-transition-in'}
       >
         {pageContent}
-        <CtaBanner onNavigate={navigate} />
       </main>
 
       <Footer onNavigate={navigate} />

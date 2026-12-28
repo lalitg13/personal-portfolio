@@ -1,9 +1,14 @@
 import { lazy, Suspense, useState } from 'react';
 import { Reveal } from '../components/Reveal';
+import { RotatingStampBadge } from '../components/TurbineMark';
 import { portfolio } from '../data/portfolio';
+import { soundEngine } from '../utils/sound';
 
-const WorkScene3D = lazy(() =>
-  import('../components/WorkScene3D').then((m) => ({ default: m.WorkScene3D })),
+const VortexField3D = lazy(() =>
+  import('../components/VortexField3D').then((m) => ({ default: m.VortexField3D })),
+);
+const DroneShowcase3D = lazy(() =>
+  import('../components/DroneShowcase3D').then((m) => ({ default: m.DroneShowcase3D })),
 );
 
 interface WorkPageProps {
@@ -15,103 +20,109 @@ export function WorkPage({ onNavigate }: WorkPageProps) {
   const [hoveredSlug, setHoveredSlug] = useState<string | null>(null);
 
   return (
-    <div>
-      {/* 1. HERO (#141414) — Minimalist full-height dark canvas */}
-      <section className="relative flex min-h-[calc(100svh-84px)] flex-col justify-between overflow-hidden bg-[#141414] px-6 pt-6 pb-20 sm:px-10 md:px-14">
+    <div className="bg-[#050505] text-white">
+      {/* Dark Hero + Ambient Vortex Starfield */}
+      <section
+        data-theme="dark"
+        className="relative flex min-h-[78vh] flex-col items-center justify-center overflow-hidden bg-[#050505] px-6 pt-28 pb-20 text-center"
+      >
         <Suspense fallback={null}>
-          <WorkScene3D />
+          <VortexField3D mode="ambient" />
         </Suspense>
         <div
-          className="pointer-events-none absolute inset-0 z-[1] bg-[radial-gradient(ellipse_50%_42%_at_50%_50%,rgba(20,20,20,0.62),transparent_78%)]"
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_55%_50%_at_50%_50%,rgba(5,5,5,0.55),transparent_80%)]"
           aria-hidden="true"
         />
-        <div className="relative z-10 mx-auto flex w-full max-w-[1440px] flex-1 flex-col justify-between">
-          <Reveal variant="fade" immediate delay={40}>
-            <p className="pt-2 font-sans text-[10px] uppercase tracking-[0.14em] text-[#9A9A98]">
-              {work.eyebrow}
+
+        <div className="relative z-10 mx-auto max-w-4xl">
+          <Reveal variant="fade" immediate>
+            <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-[#A1A1AA]">
+              [x] {work.eyebrow}
             </p>
           </Reveal>
-
-          <div className="my-auto py-16 text-center">
-            <Reveal variant="up" immediate delay={90}>
-              <h1 className="font-serif text-[clamp(4rem,11vw,9.5rem)] font-normal leading-[0.94] tracking-[-0.03em] text-[#F2F2F0]">
-                {work.title}
-              </h1>
-            </Reveal>
-            <Reveal variant="up" immediate delay={180}>
-              <p className="mt-6 font-serif text-xl italic text-[#F2F2F0]/80 sm:text-2xl">
-                {work.subtitle}
-              </p>
-            </Reveal>
-          </div>
-
-          <Reveal variant="fade" immediate delay={280}>
-            <div className="text-center font-sans text-[10px] uppercase tracking-[0.14em] text-[#9A9A98]">
-              SCROLL TO EXPLORE INDEX
-            </div>
+          <Reveal variant="up" immediate delay={80}>
+            <h1 className="mt-5 text-[clamp(3.25rem,8vw,7.5rem)] font-medium leading-[0.95] tracking-[-0.04em] text-white">
+              {work.title}
+            </h1>
+          </Reveal>
+          <Reveal variant="up" immediate delay={160}>
+            <p className="mt-6 text-base text-[#A1A1AA] sm:text-lg">{work.subtitle}</p>
           </Reveal>
         </div>
       </section>
 
-      {/* 2. PROJECT INDEX (#4A7065) — Stacked serif rows with inline hover thumbnail */}
-      <section className="w-full bg-[#4A7065] text-[#F2F2F0]">
-        <div className="mx-auto w-full max-w-[1440px] px-6 py-24 sm:px-10 md:px-14 md:py-36">
-          <Reveal variant="up" className="mb-16 text-center md:mb-20">
-            <p className="font-sans text-[10px] uppercase tracking-[0.16em] text-[#F2F2F0]/75">
-              {work.indexEyebrowLine1}
-            </p>
-            <p className="mt-2 font-sans text-xs uppercase tracking-[0.16em] text-[#F2F2F0]">
-              {work.indexEyebrowLine2}
-            </p>
-          </Reveal>
+      {/* Light Theme Project Index (#FFFFFF) */}
+      <section
+        data-theme="light"
+        className="w-full bg-[#FFFFFF] text-[#0A0A0A]"
+      >
+        <div className="mx-auto w-full max-w-[1440px] px-6 py-24 sm:px-10 md:px-14 md:py-32">
+          <div className="mb-16 flex flex-col justify-between gap-8 border-b border-black/10 pb-10 sm:flex-row sm:items-end">
+            <div>
+              <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-[#52525B]">
+                [x] {work.indexEyebrowLine1} / {work.indexEyebrowLine2}
+              </p>
+            </div>
+            <RotatingStampBadge className="text-[#0A0A0A]" />
+          </div>
 
           <div
-            className="divide-y divide-[#F2F2F0]/35 border-y border-[#F2F2F0]/35"
+            className="divide-y divide-black/10 border-b border-black/10"
             onMouseLeave={() => setHoveredSlug(null)}
           >
             {projects.map((project, idx) => {
-              const isHovered = hoveredSlug === project.slug;
-              const isDimmed = hoveredSlug !== null && !isHovered;
+              const hovered = hoveredSlug === project.slug;
+              const dimmed = hoveredSlug !== null && !hovered;
 
               return (
-                <Reveal key={project.slug} variant="up" delay={idx * 75}>
+                <Reveal key={project.slug} variant="up" delay={idx * 65}>
                   <a
                     href={`/work/${project.slug}`}
                     data-cursor="VIEW"
                     onClick={(e) => {
                       e.preventDefault();
+                      soundEngine.playTick();
                       onNavigate(`/work/${project.slug}`);
                     }}
                     onMouseEnter={() => setHoveredSlug(project.slug)}
                     onFocus={() => setHoveredSlug(project.slug)}
                     onBlur={() => setHoveredSlug(null)}
-                    className="group relative flex flex-col items-center justify-center gap-4 py-10 text-center transition-opacity duration-300 sm:flex-row sm:py-12 md:py-14"
-                    style={{ opacity: isDimmed ? 0.35 : 1 }}
+                    className="grid gap-6 py-10 transition-opacity duration-300 md:grid-cols-12 md:items-center md:py-12"
+                    style={{ opacity: dimmed ? 0.3 : 1 }}
                   >
-                    <span className="font-serif text-[clamp(2.25rem,5.4vw,4.75rem)] font-normal leading-[1.05] tracking-[-0.02em] text-[#F2F2F0]">
-                      {project.title}
+                    <span className="font-mono text-xs text-[#52525B] md:col-span-1">
+                      (0{idx + 1})
                     </span>
-
-                    {/* Inline rectangular preview thumbnail revealed with 3D hinge flip on hover */}
+                    <div className="md:col-span-6">
+                      <h2 className="text-[clamp(1.85rem,4vw,3.4rem)] font-medium leading-[1.04] tracking-[-0.03em] text-[#0A0A0A]">
+                        {project.title}
+                      </h2>
+                      <p className="mt-2 font-mono text-[11px] uppercase tracking-[0.08em] text-[#52525B]">
+                        {project.recognition ?? project.category}
+                      </p>
+                    </div>
+                    <div className="overflow-hidden rounded-[6px] border border-black/10 bg-[#09090b] md:col-span-4">
+                      {project.slug === 'waterproof-lidar-drone' ? (
+                        <div className="aspect-[16/10] w-full">
+                          <Suspense fallback={<img src={project.image} alt={project.imageAlt} className="h-full w-full object-cover" />}>
+                            <DroneShowcase3D compact />
+                          </Suspense>
+                        </div>
+                      ) : (
+                        <img
+                          src={project.image}
+                          alt={project.imageAlt}
+                          className={`aspect-[16/10] w-full object-cover transition-all duration-500 ${
+                            hovered ? 'scale-[1.04] grayscale-0' : 'grayscale'
+                          }`}
+                        />
+                      )}
+                    </div>
                     <span
-                      data-hovered={isHovered ? 'true' : 'false'}
-                      className={`work-thumb-3d hidden overflow-hidden bg-[#141414] sm:inline-block ${
-                        isHovered
-                          ? 'ml-6 h-[92px] w-[152px] opacity-100 md:h-[108px] md:w-[178px]'
-                          : 'ml-0 h-[92px] w-0 opacity-0 md:h-[108px]'
-                      }`}
+                      className="hidden text-right text-xl text-[#0A0A0A] md:col-span-1 md:block"
                       aria-hidden="true"
                     >
-                      <img
-                        src={project.image}
-                        alt=""
-                        className="h-full w-full object-cover"
-                      />
-                    </span>
-
-                    {/* Mobile subtitle hint since hover isn't used on touch */}
-                    <span className="font-sans text-[10px] uppercase tracking-[0.12em] text-[#F2F2F0]/70 sm:hidden">
-                      {project.category}
+                      ↘
                     </span>
                   </a>
                 </Reveal>

@@ -96,13 +96,13 @@ export function EditorialCursor() {
   return (
     <div
       ref={outerRef}
-      className="pointer-events-none fixed left-0 top-0 z-[60] hidden items-center justify-center border border-[#F2F2F0]/65 mix-blend-difference md:flex"
+      className="pointer-events-none fixed left-0 top-0 z-[60] hidden items-center justify-center rounded-full border border-white/65 mix-blend-difference md:flex"
       style={{ opacity: 0, width: 24, height: 24 }}
       aria-hidden="true"
     >
       <span
         ref={labelRef}
-        className="font-sans text-[8px] font-medium uppercase tracking-[0.16em] text-[#F2F2F0]"
+        className="font-mono text-[8px] font-medium uppercase tracking-[0.14em] text-white"
       />
     </div>
   );

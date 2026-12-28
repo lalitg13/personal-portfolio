@@ -58,6 +58,16 @@ export interface BlogPost {
   youtubeUrl?: string;
 }
 
+export interface PhotoItem {
+  id: string;
+  title: string;
+  caption: string;
+  category: string;
+  image: string;
+  alt: string;
+  exif: string;
+}
+
 export interface EditorialPortfolioData {
   profile: {
     firstName: string;
@@ -111,6 +121,7 @@ export interface EditorialPortfolioData {
     subtitle: string;
   };
   posts: BlogPost[];
+  photos: PhotoItem[];
   cta: {
     headline: string;
     subcopyLine1: string;
